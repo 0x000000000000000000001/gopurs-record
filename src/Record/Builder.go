@@ -1,6 +1,8 @@
-package Record_Builder
+package builder
 
 import "gopurs/output/gopurs_runtime"
+
+// Dynamic open-row mutable builder ops require gopurs_runtime record primitives and Apply.
 
 func CopyRecord(r gopurs_runtime.Value) gopurs_runtime.Value {
 	m := gopurs_runtime.RecordToMap(r)
@@ -46,6 +48,9 @@ func UnsafeDelete(l string, r gopurs_runtime.Value) gopurs_runtime.Value {
 }
 
 func UnsafeRename(l1 string, l2 string, r gopurs_runtime.Value) gopurs_runtime.Value {
+	if l1 == l2 {
+		return r
+	}
 	m, inPlace := mutableMap(r)
 	m[l2] = m[l1]
 	delete(m, l1)
